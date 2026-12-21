@@ -54,7 +54,6 @@ mpopt = mpoption(mpopt, 'verbose', verbose);
 %         'mips.comptol', 1e-8, 'mips.costtol', 1e-8);
 mpopt = mpoption(mpopt, 'model', 'DC');
 mpopt = mpoption(mpopt, 'sopf.force_Pc_eq_P0', 0);
-mpopt = mpoption(mpopt, 'most.price_stage_warn_tol', 10);
 
 %% solver options
 if have_feature('cplex')
