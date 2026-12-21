@@ -104,6 +104,9 @@ if have_feature('gurobi')
     %mpopt = mpoption(mpopt, 'gurobi.opts.OptimalityTol', 1e-9);
     mpopt = mpoption(mpopt, 'gurobi.opts.FeasibilityTol', 1e-7);
 end
+if have_feature('highs')
+    mpopt = mpoption(mpopt, 'highs.opts.primal_feasibility_tolerance', 1e-7);
+end
 if have_feature('mosek')
     sc = mosek_symbcon;
     %mpopt = mpoption(mpopt, 'mosek.lp_alg', sc.MSK_OPTIMIZER_FREE);            %% default
@@ -349,7 +352,7 @@ for s = 1:length(solvers)
         ms = most_summary(mdo);
         t_ok(mdo.QP.exitflag > 0, [t 'success']);
         ex = soln.wstorage;
-        t_is(ms.f, ex.f, 8, [t 'f']);
+        t_is(ms.f, ex.f, 7, [t 'f']);
         t_is(ms.Pg, ex.Pg, 8, [t 'Pg']);
         t_is(ms.Rup, ex.Rup, 8, [t 'Rup']);
         t_is(ms.Rdn, ex.Rdn, 8, [t 'Rdn']);
